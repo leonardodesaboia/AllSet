@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* All Set Design System - Clean, Professional, Trustworthy */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --allset-orange: 25 88% 56%; /* #E98936 - Action & Trust */
+    --allset-black: 0 0% 0%; /* #000000 - Text */
+    --allset-white: 0 0% 100%; /* #FFFFFF - Background */
+    
+    /* Support Colors (Grays) */
+    --allset-gray-50: 0 0% 96%; /* #F4F4F4 - Section backgrounds */
+    --allset-gray-200: 0 0% 80%; /* #CCCCCC - Borders */
+    --allset-gray-600: 0 0% 40%; /* #666666 - Secondary text */
+    
+    /* Semantic Tokens */
+    --background: var(--allset-white);
+    --foreground: var(--allset-black);
+    
+    --card: var(--allset-white);
+    --card-foreground: var(--allset-black);
+    
+    --popover: var(--allset-white);
+    --popover-foreground: var(--allset-black);
+    
+    --primary: var(--allset-orange);
+    --primary-foreground: var(--allset-white);
+    
+    --secondary: var(--allset-gray-50);
+    --secondary-foreground: var(--allset-black);
+    
+    --muted: var(--allset-gray-50);
+    --muted-foreground: var(--allset-gray-600);
+    
+    --accent: var(--allset-orange);
+    --accent-foreground: var(--allset-white);
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--allset-white);
+    
+    --border: var(--allset-gray-200);
+    --input: var(--allset-gray-200);
+    --ring: var(--allset-orange);
+    
+    --radius: 0.5rem;
+    
+    /* Spacing System (8px base) */
+    --spacing-xs: 0.5rem; /* 8px */
+    --spacing-sm: 1rem; /* 16px */
+    --spacing-md: 1.5rem; /* 24px */
+    --spacing-lg: 2rem; /* 32px */
+    --spacing-xl: 3rem; /* 48px */
+    --spacing-2xl: 4rem; /* 64px */
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif] antialiased;
+  }
+  
+  /* Typography Scale */
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+  }
+  
+  p {
+    @apply text-base leading-relaxed;
+  }
+  
+  /* Focus States for Accessibility */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+}
